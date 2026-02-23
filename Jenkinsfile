@@ -120,7 +120,7 @@ pipeline {
                     Build: ${env.BUILD_NUMBER}
                     URL: ${env.BUILD_URL}
                 """,
-                to: 'devops@example.com'
+                to: 'kiko4da4@gmail.com'
             )
         }
         
@@ -137,7 +137,7 @@ pipeline {
                     
                     Por favor, revisa los logs para más detalles.
                 """,
-                to: 'devops@example.com'
+                to: 'kiko4da4@gmail.com'
             )
         }
         
