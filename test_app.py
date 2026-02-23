@@ -56,6 +56,23 @@ class TestCalculadora:
         """Test con números decimales"""
         assert self.calc.sumar(1.5, 2.3) == pytest.approx(3.8)
         assert self.calc.multiplicar(2.5, 4) == 10.0
+    
+    def test_raiz_cuadrada(self):
+        """Test raíz cuadrada"""
+        assert self.calc.raiz_cuadrada(16) == 4
+        assert self.calc.raiz_cuadrada(25) == 5
+        assert self.calc.raiz_cuadrada(0) == 0
+    
+    def test_raiz_cuadrada_negativo(self):
+        """Test raíz cuadrada de número negativo"""
+        with pytest.raises(ValueError, match="No se puede calcular la raíz cuadrada"):
+            self.calc.raiz_cuadrada(-4)
+    
+    def test_porcentaje(self):
+        """Test cálculo de porcentaje"""
+        assert self.calc.porcentaje(100, 10) == 10
+        assert self.calc.porcentaje(500, 20) == 100
+        assert self.calc.porcentaje(200, 50) == 100
 
 
 # Tests de integración
@@ -79,4 +96,3 @@ class TestIntegracion:
         mult = self.calc.multiplicar(suma, 2)
         resultado = self.calc.dividir(mult, 3)
         assert resultado == 10.0
-

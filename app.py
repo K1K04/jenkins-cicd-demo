@@ -28,6 +28,16 @@ class Calculadora:
         """Calcula la potencia de un número"""
         return base ** exponente
 
+    def raiz_cuadrada(self, numero):
+        """Calcula la raíz cuadrada de un número"""
+        if numero < 0:
+            raise ValueError("No se puede calcular la raíz cuadrada de un número negativo")
+        return numero ** 0.5
+    
+    def porcentaje(self, cantidad, porcentaje):
+        """Calcula el porcentaje de una cantidad"""
+        return (cantidad * porcentaje) / 100
+
 
 def main():
     """Función principal de la aplicación"""
@@ -39,8 +49,9 @@ def main():
     print(f"6 * 7 = {calc.multiplicar(6, 7)}")
     print(f"20 / 5 = {calc.dividir(20, 5)}")
     print(f"2 ^ 8 = {calc.potencia(2, 8)}")
+    print(f"√16 = {calc.raiz_cuadrada(16)}")
+    print(f"20% de 500 = {calc.porcentaje(500, 20)}")
     print("¡Aplicación ejecutada exitosamente!")
-
 
 if __name__ == "__main__":
     main()
